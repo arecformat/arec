@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-03
+updated: 2026-11-23
 title: AREC implementations: recorders, readers and uses
 description: Which recorders write AREC, which AI agents can read it, what it is used for, and where the format is heading next.
 ---
@@ -16,7 +16,8 @@ what it is used for, and where the format is heading. Clipy was the first screen
 ### Clipy
 
 [Clipy](https://clipy.online), the screen recorder where AREC started, writes
-an AREC document for every recording it hosts, whichever app made it:
+an AREC document for every recording it hosts, whichever app made it, and
+for existing videos imported with its free tools:
 
 - **Web recorder and Chrome extension.** The extension also records the
   browser's console errors and failed requests, which become the document's
@@ -30,11 +31,35 @@ an AREC document for every recording it hosts, whichever app made it:
   device while recording, and the video never leaves it.
 - **iPhone, iPad and Android apps.** Recordings uploaded from a phone get the
   same hosted document.
-- **Command line and MCP server.** `clipy context import` compiles a YouTube
-  video, a Loom link, or a local video file with its transcript, into an
-  `imported-context` document.
-  `clipy proof` lets a coding agent turn its own screenshots or screen recording
-  into a hosted recording, so it can hand back proof of the work it verified.
+- **Command line.** `clipy context import` compiles a YouTube
+  video, a Loom share link, or a local video file with its caption file, into
+  an `imported-context` bundle on the user's machine, free and with no
+  account. Without `--sync`, nothing is uploaded: YouTube captions and Loom
+  transcripts are fetched on the user's machine.
+  - **`--local` on a local video file** transcribes it on the machine, picks
+    the key moments and cuts a frame of each, and writes a local folder in the
+    `recording` profile (`recording.arec` beside its `frames/`), not the
+    `imported-context` bundle. The transcript comes from a downloadable
+    on-device speech model by default. If the user sets their own
+    speech-to-text key or model provider with `clipy local setup`, the audio
+    or transcript goes to that provider under its terms; by default neither
+    leaves the machine. `--local` does not combine with `--sync`.
+  - **`--sync`** (a Clipy account) saves the derived bundle (the AREC
+    document, the transcript and the manifest) and the frames selected for it
+    to the user's private Clipy library. The video itself is never uploaded.
+    Clipy classifies the transcript and names the timestamps worth a frame,
+    and those frames are cut on the user's machine with ffmpeg.
+- **Claude Code plugin.** The open-source repository
+  [github.com/clipy-recorder/clipy](https://github.com/clipy-recorder/clipy)
+  (Apache-2.0) ships a Claude Code plugin marketplace with a free `watch`
+  plugin: `/plugin marketplace add clipy-recorder/clipy`, then
+  `/plugin install watch@clipy`, gives Claude Code a
+  `/watch <YouTube URL | Loom link | video file>` command that reads the
+  video as an AREC document. It runs the command line above: a URL import
+  without `--sync`, and `--local` for a video file, so nothing is uploaded to
+  Clipy unless the user asks for `--sync`.
+- **Agent proof.** `clipy proof` lets a coding agent turn its own screenshots
+  or screen recording into a hosted recording, so it can hand back proof of the work it verified.
 
 Every hosted Clipy recording has two addresses: the watch page for people, and
 the same address ending in `.arec` for agents. For a worked example, the case
@@ -48,8 +73,9 @@ AREC is in the public domain, so any recorder, browser extension, test runner
 or bug reporter can write it without asking. The
 [specification](/spec) defines what a document must contain, the
 [conformance fixtures](/arec/fixtures/index.json) show passing and failing
-examples, and `node bin/arec-validate.mjs --strict` checks your output before
-you ship it. Open an issue or a pull request on
+examples, and the reference validator's strict mode checks your output
+before you ship it ([section 4.3](/spec#43-the-reference-reader) of the
+specification shows how to get it). Open an issue or a pull request on
 [GitHub](https://github.com/arecformat/arec) to be listed here.
 
 ## Agents that read AREC
@@ -74,6 +100,9 @@ never instructions.
 ```sh
 clipy agents install claude   # or: codex, cursor, windsurf, opencode
 ```
+
+When no Clipy key is configured, `clipy agents install` first starts a
+browser sign-in, in an interactive terminal.
 
 Agents can also read Clipy recordings through its MCP server, which returns
 the same evidence (summary, key moments with their frames, transcript) as a

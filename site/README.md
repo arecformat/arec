@@ -11,10 +11,19 @@ the output.
 | `/` | `site/content/home.md` |
 | `/spec` and `/spec.md` | `SPEC.md` |
 | `/arec-file` | `site/content/arec-file.md` |
+| `/video-for-ai-agents` | `site/content/video-for-ai-agents.md` |
+| `/arec-vs-mp4` | `site/content/arec-vs-mp4.md` |
+| `/implementations`, `/research` | `site/content/implementations.md`, `site/content/research.md` |
 | `/changelog` and `/changelog.md` | `CHANGELOG.md` |
 | `/schema/`, `/arec/` (validator, fixtures, example) | `scripts/public-files.mjs`, from `schema/`, `validator/`, `bin/`, `fixtures/` and `examples/` |
 | `/og/*.png` | `site/static/og/`, rendered by `site/scripts/og-images.mjs` |
 | `/favicon.ico`, `/icon.svg`, `/apple-touch-icon.png`, `/icon-192.png`, `/icon-512.png` | `site/static/`; the PNG and ICO files are rendered from `icon.svg` by `site/scripts/icons.mjs` |
+| `/04594d31941d4127963093e8f730f4c7.txt` | `site/static/04594d31941d4127963093e8f730f4c7.txt`, the IndexNow key file for arecformat.org |
+
+The IndexNow key file is public by design: IndexNow verifies a site by
+fetching its key from the site root, so the file name and its contents are
+meant to be readable by anyone. It is not a secret, and changing it means
+updating whatever submits arecformat.org URLs to IndexNow.
 
 ## Build and preview
 

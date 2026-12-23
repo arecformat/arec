@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-03
+updated: 2026-12-23
 title: What is an .arec file and how do I open it?
 description: An .arec file is an AREC (Agent Recording) document: plain Markdown describing a screen recording for AI agents. Open it in any text editor.
 ---
@@ -72,14 +72,14 @@ identity comments existed are still read as AREC.
 ## How to check an .arec file
 
 The reference reader reads any `.arec` file and prints what it found. It has no
-dependencies and runs on Node 18 or newer:
+dependencies and runs with one command (Node 18 or newer, and git):
 
 ```sh
-mkdir -p arec/validator arec/bin && cd arec
-curl -fso validator/validate.mjs https://raw.githubusercontent.com/arecformat/arec/main/validator/validate.mjs
-curl -fso bin/arec-validate.mjs https://raw.githubusercontent.com/arecformat/arec/main/bin/arec-validate.mjs
-node bin/arec-validate.mjs ../recording.arec
+npx -y --allow-git=root github:arecformat/arec recording.arec
 ```
+
+Without git, [section 4.3](/spec#43-the-reference-reader) shows how to fetch the
+two files it needs.
 
 Add `--strict` to check a file you produced against the rules a program can
 check, listed in specification section 4.4.

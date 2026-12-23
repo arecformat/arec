@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-03
+updated: 2026-12-23
 title: AREC: open file format for agent-readable screen recordings
 description: AREC (Agent Recording) is an open Markdown file format that lets AI agents read a screen recording: intent, key moments, diagnostics and transcript.
 ---
@@ -18,6 +18,7 @@ schema and test fixtures are in the public domain (CC0 1.0), and the reference
 validator is MIT licensed. Anyone can write or read AREC without asking.
 
 [Read the specification](/spec) · [What is an .arec file?](/arec-file) ·
+[Give an AI agent a video](/video-for-ai-agents) ·
 [Implementations](/implementations) · [Research](/research) ·
 [Source on GitHub](https://github.com/arecformat/arec)
 
@@ -39,6 +40,9 @@ directly:
 - **Capture gaps:** an explicit statement of what was not recorded, so missing
   evidence is never read as proof that nothing happened.
 - **Transcript:** the full spoken text, with timestamps.
+
+[AREC vs MP4, transcript and JSON](/arec-vs-mp4) compares this with handing an
+agent a video file, captions or an event log.
 
 ## What an AREC document looks like
 
@@ -94,15 +98,15 @@ Readers are lenient by design. A conformant reader never rejects a document for
 its version or for content it does not recognize; it reads what it understands
 and flags the rest, so any agent can read AREC today.
 
-The reference reader and validator have no dependencies and run on Node 18 or
-newer:
+The reference reader and validator have no dependencies and run with one command
+(Node 18 or newer, and git):
 
 ```sh
-mkdir -p arec/validator arec/bin && cd arec
-curl -fso validator/validate.mjs https://raw.githubusercontent.com/arecformat/arec/main/validator/validate.mjs
-curl -fso bin/arec-validate.mjs https://raw.githubusercontent.com/arecformat/arec/main/bin/arec-validate.mjs
-node bin/arec-validate.mjs ../recording.arec
+npx -y --allow-git=root github:arecformat/arec recording.arec
 ```
+
+Without git, [section 4.3](/spec#43-the-reference-reader) shows how to fetch the
+two files it needs.
 
 Producers can run the same rules strictly with `--strict`, check the
 machine-readable parts against the
@@ -124,9 +128,10 @@ machine-readable parts against the
 ## Who writes and reads AREC
 
 Screen recorders write AREC for the recordings they host or save, and import
-tools write it for existing videos. Any
-agent that can read a URL or a Markdown file can read AREC: Claude Code, Codex,
-Cursor, ChatGPT and others need nothing special.
+tools write it for existing videos, so the same format works for a YouTube
+talk or a local video file. [Give an AI agent a video](/video-for-ai-agents)
+shows how. Any agent that can read a URL or a Markdown file can read AREC:
+Claude Code, Codex, Cursor, ChatGPT and others need nothing special.
 
 People use it to hand bug reports and design feedback to coding agents, to
 have an agent return proof of the work it verified, and to turn existing
@@ -176,7 +181,16 @@ sections, fields, profiles and values, and breaking changes are reserved for 2.0
 An `.arec` file does not contain the video. It describes the recording: what
 was asked, the moments that matter with links to their frames, browser
 evidence, what was not captured, and the transcript. The video stays where it
-is, and the agent reads the document.
+is, and the agent reads the document. [AREC vs MP4, transcript and
+JSON](/arec-vs-mp4) has the full comparison.
+
+### What file format lets an AI agent read a video?
+
+AREC. Many agents cannot open a video file, and those that can sample frames,
+without the pointer, the clicks and the timing as data. An AREC document gives the
+agent the transcript, the key moments with a frame of each, and timestamps,
+in Markdown. [Give an AI agent a video](/video-for-ai-agents) explains how to
+make one from any video.
 
 ### How do I open an .arec file?
 
