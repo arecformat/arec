@@ -5,6 +5,8 @@
 //   /           content/home.md
 //   /spec       ../SPEC.md       (plain text at /spec.md)
 //   /arec-file  content/arec-file.md
+//   /video-for-ai-agents  content/video-for-ai-agents.md
+//   /arec-vs-mp4  content/arec-vs-mp4.md
 //   /implementations  content/implementations.md
 //   /research   content/research.md
 //   /changelog  ../CHANGELOG.md  (plain text at /changelog.md)
@@ -144,6 +146,7 @@ const NAV = [
   ['/', 'Overview'],
   ['/spec', 'Specification'],
   ['/arec-file', '.arec files'],
+  ['/video-for-ai-agents', 'Video for AI agents'],
   ['/implementations', 'Implementations'],
   ['/research', 'Research'],
   ['/changelog', 'Changelog'],
@@ -300,6 +303,8 @@ const pages = [];
 // Article pages written in content/.
 for (const { name, crumb, imageAlt } of [
   { name: 'arec-file', crumb: '.arec files', imageAlt: 'What is an .arec file?' },
+  { name: 'video-for-ai-agents', crumb: 'Give an AI agent a video', imageAlt: 'Give an AI agent a video' },
+  { name: 'arec-vs-mp4', crumb: 'AREC vs MP4, transcript and JSON', imageAlt: 'AREC vs MP4, transcript and JSON' },
   { name: 'implementations', crumb: 'Implementations', imageAlt: 'AREC implementations' },
   { name: 'research', crumb: 'Research', imageAlt: 'AREC research' },
 ]) {
@@ -400,6 +405,8 @@ write('llms.txt', `# AREC (Agent Recording)
 - [Overview](${SITE}/)
 - [Specification (plain text)](${SITE}/spec.md)
 - [What is an .arec file](${SITE}/arec-file)
+- [Give an AI agent a video](${SITE}/video-for-ai-agents)
+- [AREC vs MP4, transcript and JSON](${SITE}/arec-vs-mp4)
 - [AREC implementations](${SITE}/implementations)
 - [Research: agents with AREC vs video and transcripts](${SITE}/research)
 - [Changelog (plain text)](${SITE}/changelog.md)
@@ -450,6 +457,8 @@ write('_redirects', `/spec/ /spec 301
 /spec/changelog/ /changelog 301
 /changelog/ /changelog 301
 /arec-file/ /arec-file 301
+/video-for-ai-agents/ /video-for-ai-agents 301
+/arec-vs-mp4/ /arec-vs-mp4 301
 /implementations/ /implementations 301
 /research/ /research 301
 /index.html / 301

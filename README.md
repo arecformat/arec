@@ -11,6 +11,7 @@ agent can understand a request without decoding video and can trace every
 conclusion back to the evidence it came from.
 
 - Specification: https://arecformat.org/spec (plain text: https://arecformat.org/spec.md)
+- Give an AI agent a video (why agents need more than an MP4, and how to produce AREC from any video): https://arecformat.org/video-for-ai-agents
 - Current version: 1.4 (stable)
 - Machine-readable schema: [`schema/arec-1.4.schema.json`](schema/arec-1.4.schema.json)
 - License: specification, schema, fixtures, examples and the website's text
@@ -27,9 +28,13 @@ on what it read. The conformance rules apply to producers.
 
 ## Read a document
 
-No install and no dependencies. Node 18 or newer.
+No dependencies. With Node 18 or newer and git, nothing to clone or install:
 
-Without cloning anything, fetch the two files from this repository:
+```sh
+npx -y --allow-git=root github:arecformat/arec recording.arec
+```
+
+Without git, fetch the two files from this repository:
 
 ```sh
 mkdir -p arec/validator arec/bin && cd arec
