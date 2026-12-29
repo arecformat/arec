@@ -138,6 +138,7 @@ each fixture for the right reason. A reader still reads every one of them:
 | Fixture | Violates |
 | --- | --- |
 | `missing-identity-comment.arec` | a 1.x document must begin with the identity comment |
+| `missing-metadata-section.arec` | a document must have a `Metadata` section |
 | `unknown-profile.arec` | `profile` must be a known value |
 | `public-without-urls.arec` | a public document must carry both URLs |
 | `pointer-out-of-range.arec` | pointer coordinates are frame-relative, 0 to 1 |

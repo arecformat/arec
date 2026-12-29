@@ -6,6 +6,7 @@
     "dynamic-frame-extraction.arec": "must reference a precomputed artifact",
     "legacy-diagnostics-leak.arec": "must not be present",
     "missing-identity-comment.arec": "Missing the AREC identity comment",
+    "missing-metadata-section.arec": "Missing the required `Metadata` section",
     "motion-target-out-of-range.arec": "must be a frame-relative coordinate between 0 and 1",
     "pointer-out-of-range.arec": "must be a frame-relative coordinate between 0 and 1",
     "public-without-urls.arec": "Document declares `Access: public`",
